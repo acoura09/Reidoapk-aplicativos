@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REI DO APK - Oficial</title>
+    <style>
+        :root {
+            --neon: #00ff88;
+            --bg-fallback: #0a0a0a;
+            --img-fundo: url('https://i.supaimg.com/f39afda8-6b2e-4cf2-8ab9-b80ced5e2c75/ea4e5f51-4551-4889-85fd-ea25cfe87359.png');
+            --card: rgba(15, 15, 15, 0.9);
+            --blue-dl: #008cff;
+            --whatsapp: #25d366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-fallback);
+            background-image: var(--img-fundo);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        h1 {
+            color: var(--neon);
+            text-shadow: 0 0 15px var(--neon);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: rgba(0,0,0,0.6);
+            padding: 15px 30px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border: 1px solid var(--neon);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover { transform: scale(1.1); }
+
+        .painel {
+            background: var(--card);
+            border: 2px solid var(--neon);
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #444;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .btn-ok {
+            width: 100%;
+            padding: 15px;
+            background: var(--neon);
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-ok:hover { box-shadow: 0 0 20px var(--neon); }
+
+        #lista-downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            padding-bottom: 100px;
+        }
+
+        /* --- JANELAS FLUTUANTES E COLORIDAS --- */
+        .janela-download {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            position: relative;
+            /* Animação de Surgir e Flutuar */
+            animation: surge 0.5s ease-out, flutuar 3s ease-in-out infinite;
+            border: 2px solid white; /* A cor muda via JS */
+        }
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes surge {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .janela-download h3 {
+            margin: 0 0 20px 0;
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .btn-download {
+            display: block;
+            background: var(--blue-dl);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 5px solid #004a99;
+            transition: 0.2s;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-download:active {
+            border-bottom: 0;
+            transform: translateY(5px);
+        }
+
+        .icon-ws { width: 20px; height: 20px; fill: white; }
+    </style>
+</head>
+<body onclick="iniciarMusica()">
+
+    <h1>👑 Rei do APK 👑</h1>
+
+    <a href="https://chat.whatsapp.com/DbsWaoJDHiH4b6kiOTMk32?mode=gi_t" class="btn-whatsapp" target="_blank">
+        <svg class="icon-ws" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.011 0-3.986-.511-5.741-1.482l-6.133 1.61zm5.836-5.082c1.64.967 3.223 1.455 4.717 1.455 5.515 0 10.002-4.487 10.002-10.002 0-2.673-1.04-5.184-2.93-7.077-1.892-1.891-4.403-2.933-7.072-2.933-5.515 0-10.002 4.487-10.002 10.002 0 1.917.538 3.684 1.554 5.231l-1.021 3.731 3.752-.986zm11.332-6.853c-.345-.174-2.042-1.006-2.359-1.121-.317-.116-.549-.174-.781.174-.231.348-.895 1.121-1.096 1.353-.201.232-.403.261-.748.087-.345-.174-1.455-.536-2.772-1.71-.1.218.423-.591.956-1.15.158-.166.315-.347.458-.514.162-.187.126-.29.126-.432 0-.232-.116-.435-.232-.725-.116-.29-.549-1.333-.751-1.826-.197-.478-.396-.412-.549-.412-.142 0-.304-.017-.466-.017s-.425.061-.647.304c-.222.244-.847.828-.847 2.021 0 1.193.869 2.345.989 2.504.12.159 1.708 2.608 4.138 3.659.577.249 1.028.399 1.379.511.579.184 1.107.158 1.524.096.465-.069 1.423-.581 1.62-.144.197-.466.197-.869 0-.145z"/></svg>
+        Grupo WhatsApp
+    </a>
+
+    <div class="painel">
+        <label>Nome do Aplicativo:</label>
+        <input type="text" id="nomeApp" placeholder="Ex: Netflix Premium">
+        <label>Tipo de Upload:</label>
+        <select id="tipoUpload" onchange="toggleInput()">
+            <option value="link">Link da Internet</option>
+            <option value="arquivo">Arquivo do Celular</option>
+        </select>
+        <input type="text" id="inputLink" placeholder="Cole o link aqui...">
+        <input type="file" id="inputArquivo" style="display: none;">
+        <button class="btn-ok" onclick="gerarJanela()">OK - POSTAR AGORA</button>
+    </div>
+
+    <div id="lista-downloads"></div>
+
+    <!-- Música de Fundo -->
+    <audio id="musicaFundo" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Som de Download -->
+    <audio id="somDownload" preload="auto">
+        <source src="https://www.myinstants.com/media/sounds/level-up-pokemon.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let musicaIniciada = false;
+
+        function iniciarMusica() {
+            if (!musicaIniciada) {
+                const audio = document.getElementById('musicaFundo');
+                audio.volume = 0.3; // Volume baixo para não incomodar
+                audio.play();
+                musicaIniciada = true;
+            }
+        }
+
+        function toggleInput() {
+            const tipo = document.getElementById('tipoUpload').value;
+            document.getElementById('inputLink').style.display = tipo === 'link' ? 'block' : 'none';
+            document.getElementById('inputArquivo').style.display = tipo === 'arquivo' ? 'block' : 'none';
+        }
+
+        const coresNeon = ['#00ff88', '#00d2ff', '#ff00ff', '#ffff00', '#ff8800', '#ff0044', '#7700ff'];
+
+        function carregarSalvos() {
+            let itensSalvos = JSON.parse(localStorage.getItem('MeusApks')) || [];
+            itensSalvos.forEach(renderizarJanela);
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarSalvos);
+
+        function gerarJanela() {
+            const nome = document.getElementById('nomeApp').value;
+            const tipo = document.getElementById('tipoUpload').value;
+            let urlDownload = "";
+            let fileName = "";
+
+            if (!nome) return alert("Digite o nome!");
+
+            if (tipo === 'link') {
+                urlDownload = document.getElementById('inputLink').value;
+                if (!urlDownload) return alert("Insira o link!");
+                fileName = nome + ".apk";
+            } else {
+                const file = document.getElementById('inputArquivo').files[0];
+                if (!file) return alert("Selecione um arquivo!");
+                urlDownload = URL.createObjectURL(file);
+                fileName = file.name;
+            }
+
+            const corAleatoria = coresNeon[Math.floor(Math.random() * coresNeon.length)];
+            const appDados = { nome, urlDownload, fileName, cor: corAleatoria };
+            
+            salvarNoStorage(appDados);
+            renderizarJanela(appDados);
+
+            document.getElementById('nomeApp').value = "";
+            document.getElementById('inputLink').value = "";
+        }
+
+        function renderizarJanela(dados) {
+            const lista = document.getElementById('lista-downloads');
+            const novaJanela = document.createElement('div');
+            novaJanela.className = 'janela-download';
+            
+            // Aplica cor dinâmica
+            novaJanela.style.borderColor = dados.cor;
+            novaJanela.style.boxShadow = `0 10px 20px ${dados.cor}44`;
+            novaJanela.style.color = dados.cor;
+
+            novaJanela.innerHTML = `
+                <h3>${dados.nome}</h3>
+                <a href="${dados.urlDownload}" download="${dados.fileName}" class="btn-download" onclick="tocarSom()" style="background-color: ${dados.cor}; color: black;">
+                    DOWNLOAD
+                </a>
+            `;
+            lista.prepend(novaJanela);
+        }
+
+        function tocarSom() {
+            const som = document.getElementById('somDownload');
+            som.currentTime = 0;
+            som.play();
+        }
+
+        function salvarNoStorage(item) {
+            let itensSalvos = JSON.parse(localStorage.getItem('MeusApks')) || [];
+            itensSalvos.push(item);
+            localStorage.setItem('MeusApks', JSON.stringify(itensSalvos));
+        }
+    </script>
+</body>
+</html>
